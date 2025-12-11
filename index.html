@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<!-- Strict industry standard: HTML5, responsive, accessible, mobile first layout -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Writing Skills Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #020617);
+      color: #e5e7eb;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+    }
+
+    #app {
+      width: 100%;
+      max-width: 960px;
+      background: #020617;
+      border-radius: 16px;
+      padding: 20px 18px 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    h1, h2, h3 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 8px;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      background: #22c55e;
+      color: #022c22;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(34, 197, 94, 0.4);
+      background: #16a34a;
+    }
+
+    .btn.secondary {
+      background: #1d4ed8;
+      color: #e5e7eb;
+      margin-left: 6px;
+    }
+
+    .btn.secondary:hover {
+      background: #1e40af;
+      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn.small {
+      padding: 5px 10px;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: #020617;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(148, 163, 184, 0.24);
+      color: #e5e7eb;
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+
+    .tag.good {
+      background: rgba(34, 197, 94, 0.22);
+      color: #bbf7d0;
+    }
+
+    .tag.info {
+      background: rgba(59, 130, 246, 0.22);
+      color: #bfdbfe;
+    }
+
+    .progress-wrap {
+      margin: 10px 0 4px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #a3e635);
+      transition: width 0.4s ease;
+    }
+
+    .small-text {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    .pill-row span {
+      display: inline-block;
+      margin-right: 8px;
+      font-size: 13px;
+    }
+
+    .module-list {
+      margin-top: 10px;
+    }
+
+    .module-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #020617;
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      font-size: 14px;
+    }
+
+    .module-status {
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 11px;
+      background: rgba(148, 163, 184, 0.22);
+    }
+
+    .module-status.done {
+      background: rgba(34, 197, 94, 0.25);
+      color: #bbf7d0;
+    }
+
+    .module-status.progress {
+      background: rgba(234, 179, 8, 0.28);
+      color: #fef3c7;
+    }
+
+    ul {
+      margin-left: 18px;
+      margin-top: 4px;
+      font-size: 14px;
+    }
+
+    .quiz-question {
+      margin-top: 8px;
+      padding: 8px;
+      background: #020617;
+      border-radius: 10px;
+    }
+
+    .quiz-question p {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .quiz-option {
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    label {
+      font-size: 13px;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      margin-right: 4px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .feedback {
+      margin-top: 6px;
+      font-size: 12px;
+    }
+
+    .feedback.good {
+      color: #4ade80;
+    }
+
+    .feedback.bad {
+      color: #fca5a5;
+    }
+
+    .word-count {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-top: 2px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Landing Screen -->
+    <div id="screen-landing" class="screen active">
+      <h1>Writing Skills Lab</h1>
+      <p>
+        This is a quiet, friendly place to practice writing for real work. You will try small tasks that feel like real jobs:
+        product descriptions, blog intros, technical steps, and more.
+      </p>
+      <div class="card">
+        <p class="small-text">You do not need to be a perfect writer. You do not need big words. Here we focus on clear, kind, steady writing.</p>
+        <div style="margin-top:6px;">
+          <span class="tag good">Beginner safe</span>
+          <span class="tag good">Short practice</span>
+          <span class="tag info">Technical basics</span>
+          <span class="tag info">Product copy</span>
+          <span class="tag">Blog and content</span>
+        </div>
+      </div>
+      <button class="btn" onclick="goToDashboard()">Enter the Lab</button>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="screen-dashboard" class="screen">
+      <h2>Your Writing Dashboard</h2>
+      <p>Pick a module to work on. You can move in order or jump around. Your progress is saved on this device.</p>
+
+      <div class="card">
+        <h3>Progress</h3>
+        <div class="progress-wrap">
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div class="pill-row">
+          <span><strong>Modules completed:</strong> <span id="modulesDoneText">0</span> / 6</span>
+        </div>
+        <p class="small-text">
+          Each module gives you one small slice of writing you can use in real life. Short, clear, and stress free.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Modules</h3>
+        <div class="module-list">
+          <div class="module-item">
+            <div>
+              <strong>Module 0:</strong> Orientation and writing paths
+              <div class="small-text">What writing really is and which paths fit you.</div>
+            </div>
+            <div>
+              <span id="status0" class="module-status">Not started</span>
+              <button class="btn small" onclick="openModule(0)">Open</button>
+            </div>
+          </div>
+
+          <div class="module-item">
+            <div>
+              <strong>Module 1:</strong> Clear sentences and basic editing
+              <div class="small-text">Short practice to make clunky sentences clean.</div>
+            </div>
+            <div>
+              <span id="status1" class="module-status">Not started</span>
+              <button class="btn small" onclick="openModule(1)">Open</button>
+            </div>
+          </div>
+
+          <div class="module-item">
+            <div>
+              <strong>Module 2:</strong> Product descriptions that make sense
+              <div class="small-text">Turn a plain item into a clear, helpful description.</div>
+            </div>
+            <div>
+              <span id="status2" class="module-status">Not started</span>
+              <button class="btn small" onclick="openModule(2)">Open</button>
+            </div>
+          </div>
+
+          <div class="module-item">
+            <div>
+              <strong>Module 3:</strong> Blog and content writing basics
+              <div class="small-text">Pick a topic and shape a simple post outline.</div>
+            </div>
+            <div>
+              <span id="status3" class="module-status">Not started</span>
+              <button class="btn small" onclick="openModule(3)">Open</button>
+            </div>
+          </div>
+
+          <div class="module-item">
+            <div>
+              <strong>Module 4:</strong> Technical writing starter track
+              <div class="small-text">Write safe, step by step instructions.</div>
+            </div>
+            <div>
+              <span id="status4" class="module-status">Not started</span>
+              <button class="btn small" onclick="openModule(4)">Open</button>
+            </div>
+          </div>
+
+          <div class="module-item">
+            <div>
+              <strong>Module 5:</strong> Proofreading and fixing messy text
+              <div class="small-text">Spot problems and make a paragraph smoother.</div>
+            </div>
+            <div>
+              <span id="status5" class="module-status">Not started</span>
+              <button class="btn small" onclick="openModule(5)">Open</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn secondary" onclick="goToScreen('screen-landing')">Back to welcome</button>
+    </div>
+
+    <!-- Module 0: Orientation -->
+    <div id="screen-module0" class="screen">
+      <h2>Module 0: Orientation and Writing Paths</h2>
+      <p>
+        Writing is not about big words. It is about helping someone understand something. In work, writing has different jobs,
+        like explaining, selling, guiding, or teaching.
+      </p>
+
+      <div class="card">
+        <h3>Writing jobs you can learn here</h3>
+        <ul>
+          <li><strong>Product descriptions:</strong> help people understand what an item is and why it helps.</li>
+          <li><strong>Blog and content writing:</strong> share ideas and teach in a friendly way.</li>
+          <li><strong>Technical writing:</strong> give clear steps that keep people safe and on track.</li>
+          <li><strong>Proofreading:</strong> fix small mistakes and polish text.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Mini quiz</h3>
+        <div class="quiz-question">
+          <p>1. What is the main job of work writing?</p>
+          <div class="quiz-option">
+            <label><input type="radio" name="m0q1" value="a"> To look fancy and impress people.</label>
+          </div>
+          <div class="quiz-option">
+            <label><input type="radio" name="m0q1" value="b"> To help someone understand or take an action.</label>
+          </div>
+          <div class="quiz-option">
+            <label><input type="radio" name="m0q1" value="c"> To use the longest words possible.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>2. Which type of writing explains steps clearly?</p>
+          <div class="quiz-option">
+            <label><input type="radio" name="m0q2" value="a"> Proofreading.</label>
+          </div>
+          <div class="quiz-option">
+            <label><input type="radio" name="m0q2" value="b"> Technical writing.</label>
+          </div>
+          <div class="quiz-option">
+            <label><input type="radio" name="m0q2" value="c"> Creative poetry.</label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>3. Which writing job would most likely talk about features and benefits of an item?</p>
+          <div class="quiz-option">
+            <label><input type="radio" name="m0q3" value="a"> Product description.</label>
+          </div>
+          <div class="quiz-option">
+            <label><input type="radio" name="m0q3" value="b"> Weather report.</label>
+          </div>
+          <div class="quiz-option">
+            <label><input type="radio" name="m0q3" value="c"> Song lyrics.</label>
+          </div>
+        </div>
+
+        <button class="btn small" onclick="gradeModule0()">Check my answers</button>
+        <div id="m0QuizFeedback" class="feedback"></div>
+      </div>
+
+      <div class="card">
+        <h3>Why do you want to write?</h3>
+        <p>Write one or two simple sentences about why you want to grow as a writer.</p>
+        <textarea id="m0Reason" placeholder="For example: I want to write product descriptions to earn side income."></textarea>
+        <div id="m0ReasonFeedback" class="feedback"></div>
+      </div>
+
+      <button class="btn" onclick="completeModule0()">Save and return to dashboard</button>
+      <button class="btn secondary" onclick="goToDashboard()">Cancel and return</button>
+    </div>
+
+    <!-- Module 1: Clear sentences -->
+    <div id="screen-module1" class="screen">
+      <h2>Module 1: Clear Sentences and Basic Editing</h2>
+      <p>
+        In this module you will turn heavy, clunky writing into clear, useful sentences. This skill helps in every type of writing.
+      </p>
+
+      <div class="card">
+        <h3>Pick the clearer sentence</h3>
+
+        <div class="quiz-question">
+          <p>1. A manager asks for clear instructions for a new worker. Which sentence is better?</p>
+          <div class="quiz-option">
+            <label><input type="radio" name="m1q1" value="a">
+              In order to facilitate optimal performance of this task, it is significant that you engage the device in a manner that is consistent with prior guidance.
+            </label>
+          </div>
+          <div class="quiz-option">
+            <label><input type="radio" name="m1q1" value="b">
+              To do this task well, follow the steps on the screen in order. Ask for help if any step is not clear.
+            </label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>2. A customer is confused. Which sentence helps more?</p>
+          <div class="quiz-option">
+            <label><input type="radio" name="m1q2" value="a">
+              The current situation has arisen due to various factors that are outside the normal sphere of influence.
+            </label>
+          </div>
+          <div class="quiz-option">
+            <label><input type="radio" name="m1q2" value="b">
+              Your order is late because of a delay in the shipping center. We are fixing this and will send you an update by tomorrow.
+            </label>
+          </div>
+        </div>
+
+        <button class="btn small" onclick="gradeModule1()">Check my answers</button>
+        <div id="m1QuizFeedback" class="feedback"></div>
+      </div>
+
+      <div class="card">
+        <h3>Rewrite a messy sentence</h3>
+        <p>Original sentence:</p>
+        <p class="small-text">
+          Due to the fact that many users are not fully aware of the manner in which the login page functions, problems are being experienced frequently.
+        </p>
+        <p>Write a clearer version in your own words.</p>
+        <textarea id="m1Rewrite" placeholder="For example: Many users do not understand how the login page works, so they often have problems signing in."></textarea>
+        <div class="word-count" id="m1WordCount">Words: 0</div>
+        <div id="m1RewriteFeedback" class="feedback"></div>
+      </div>
+
+      <button class="btn" onclick="completeModule1()">Save and return to dashboard</button>
+      <button class="btn secondary" onclick="goToDashboard()">Cancel and return</button>
+    </div>
+
+    <!-- Module 2: Product descriptions -->
+    <div id="screen-module2" class="screen">
+      <h2>Module 2: Product Descriptions That Make Sense</h2>
+      <p>
+        A good product description does not shout. It clearly shows what the item is, who it is for, and how it helps.
+      </p>
+
+      <div class="card">
+        <h3>Scenario</h3>
+        <p>You are writing about a simple item: a 16 oz stainless steel travel mug with a tight lid.</p>
+
+        <div class="quiz-question">
+          <p>Which description is better for a real store?</p>
+          <div class="quiz-option">
+            <label><input type="radio" name="m2q1" value="a">
+              This mug is amazing and awesome and the best you will ever see in your entire life, so get it now or miss out.
+            </label>
+          </div>
+          <div class="quiz-option">
+            <label><input type="radio" name="m2q1" value="b">
+              This 16 oz stainless steel travel mug keeps drinks warm and has a tight, leak resistant lid. It fits most cup holders and is easy to clean.
+            </label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>Which detail is most helpful to include?</p>
+          <div class="quiz-option">
+            <label><input type="radio" name="m2q2" value="a">
+              The mug is cooler than your friends.
+            </label>
+          </div>
+          <div class="quiz-option">
+            <label><input type="radio" name="m2q2" value="b">
+              The mug is dishwasher safe on the top rack.
+            </label>
+          </div>
+        </div>
+
+        <button class="btn small" onclick="gradeModule2()">Check my answers</button>
+        <div id="m2QuizFeedback" class="feedback"></div>
+      </div>
+
+      <div class="card">
+        <h3>Write your own short product description</h3>
+        <p>Write 2 to 4 sentences about this mug. Include what it is, who it helps, and one or two useful details.</p>
+        <textarea id="m2Description" placeholder="Write a short description here."></textarea>
+        <div class="word-count" id="m2WordCount">Words: 0</div>
+        <div id="m2DescriptionFeedback" class="feedback"></div>
+      </div>
+
+      <button class="btn" onclick="completeModule2()">Save and return to dashboard</button>
+      <button class="btn secondary" onclick="goToDashboard()">Cancel and return</button>
+    </div>
+
+    <!-- Module 3: Blog/content -->
+    <div id="screen-module3" class="screen">
+      <h2>Module 3: Blog and Content Writing Basics</h2>
+      <p>
+        Content writing and blogging help you teach, share stories, and guide people. A simple outline makes writing easier.
+      </p>
+
+      <div class="card">
+        <h3>Pick a topic</h3>
+        <p>Select one topic to practice with.</p>
+        <select id="m3Topic" style="width:100%; padding:6px; border-radius:8px; border:1px solid rgba(148,163,184,0.5); background:#020617; color:#e5e7eb; font-size:14px;">
+          <option value="">Choose a topic</option>
+          <option value="time">How to save time in your day</option>
+          <option value="budget">Simple steps to start a budget</option>
+          <option value="workspace">How to set up a calm workspace</option>
+          <option value="learning">How to learn a new skill as an adult</option>
+        </select>
+        <div id="m3TopicFeedback" class="feedback"></div>
+      </div>
+
+      <div class="card">
+        <h3>Which opening is stronger?</h3>
+        <div class="quiz-question">
+          <p>1. For a blog about saving time, which first line is better?</p>
+          <div class="quiz-option">
+            <label><input type="radio" name="m3q1" value="a">
+              Many people have struggles with time and related things often in their lives.
+            </label>
+          </div>
+          <div class="quiz-option">
+            <label><input type="radio" name="m3q1" value="b">
+              If your day feels too short, these three simple habits can help you get an hour back.
+            </label>
+          </div>
+        </div>
+        <button class="btn small" onclick="gradeModule3()">Check my answer</button>
+        <div id="m3QuizFeedback" class="feedback"></div>
+      </div>
+
+      <div class="card">
+        <h3>Write a tiny outline</h3>
+        <p>Write a simple outline: one title idea and three short bullet ideas for your post.</p>
+        <textarea id="m3Outline" placeholder="Example:
+Title: How to save one hour each day
+1) Write a short to do list
+2) Plan one break
+3) Turn off one distraction"></textarea>
+        <div class="word-count" id="m3WordCount">Words: 0</div>
+        <div id="m3OutlineFeedback" class="feedback"></div>
+      </div>
+
+      <button class="btn" onclick="completeModule3()">Save and return to dashboard</button>
+      <button class="btn secondary" onclick="goToDashboard()">Cancel and return</button>
+    </div>
+
+    <!-- Module 4: Technical writing -->
+    <div id="screen-module4" class="screen">
+      <h2>Module 4: Technical Writing Starter Track</h2>
+      <p>
+        Technical writing explains how to use a tool or follow a process. It should be safe, simple, and easy to follow.
+      </p>
+
+      <div class="card">
+        <h3>Safe and clear steps</h3>
+        <p>Read these two versions and choose the safer and clearer one.</p>
+
+        <div class="quiz-question">
+          <p>1. Which instruction is better?</p>
+          <div class="quiz-option">
+            <label><input type="radio" name="m4q1" value="a">
+              Plug in the machine and push buttons until it starts. If anything strange happens, just keep going.
+            </label>
+          </div>
+          <div class="quiz-option">
+            <label><input type="radio" name="m4q1" value="b">
+              Make sure the power switch is off. Plug the machine into a wall outlet. Turn the switch on and wait until the green light comes on before you use it.
+            </label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>2. Which instruction is better for a login step?</p>
+          <div class="quiz-option">
+            <label><input type="radio" name="m4q2" value="a">
+              Put your stuff in the boxes and hope it works.
+            </label>
+          </div>
+          <div class="quiz-option">
+            <label><input type="radio" name="m4q2" value="b">
+              Type your email address in the first box and your password in the second box. Then click the Sign In button once and wait for the next page to load.
+            </label>
+          </div>
+        </div>
+
+        <button class="btn small" onclick="gradeModule4()">Check my answers</button>
+        <div id="m4QuizFeedback" class="feedback"></div>
+      </div>
+
+      <div class="card">
+        <h3>Write step by step instructions</h3>
+        <p>Pick one simple task:</p>
+        <ul>
+          <li>Make a cup of tea.</li>
+          <li>Reset a phone alarm.</li>
+          <li>Save a file on a computer.</li>
+        </ul>
+        <p>Write clear, numbered steps so a new person could follow them safely.</p>
+        <textarea id="m4Steps" placeholder="1) 
+2) 
+3) 
+4) "></textarea>
+        <div class="word-count" id="m4WordCount">Words: 0</div>
+        <div id="m4StepsFeedback" class="feedback"></div>
+      </div>
+
+      <button class="btn" onclick="completeModule4()">Save and return to dashboard</button>
+      <button class="btn secondary" onclick="goToDashboard()">Cancel and return</button>
+    </div>
+
+    <!-- Module 5: Proofreading -->
+    <div id="screen-module5" class="screen">
+      <h2>Module 5: Proofreading and Fixing Messy Text</h2>
+      <p>
+        Proofreading helps you catch small problems before someone else sees them. You look for clarity, spelling, and smooth flow.
+      </p>
+
+      <div class="card">
+        <h3>Spot the problem</h3>
+        <p class="small-text">
+          Sample text:
+          "This planner are great for people who wants to get more organized, it help you do alot of thing in less time and make you feel more calmer and in control."
+        </p>
+
+        <div class="quiz-question">
+          <p>1. What is one problem in this text?</p>
+          <div class="quiz-option">
+            <label><input type="radio" name="m5q1" value="a">
+              The sentences are clear and no changes are needed.
+            </label>
+          </div>
+          <div class="quiz-option">
+            <label><input type="radio" name="m5q1" value="b">
+              The grammar, spelling, and sentence breaks need fixing.
+            </label>
+          </div>
+        </div>
+
+        <button class="btn small" onclick="gradeModule5()">Check my answer</button>
+        <div id="m5QuizFeedback" class="feedback"></div>
+      </div>
+
+      <div class="card">
+        <h3>Write a cleaner version</h3>
+        <p>Rewrite the sample text in your own clear, simple words.</p>
+        <textarea id="m5Rewrite" placeholder="Write a smoother version here."></textarea>
+        <div class="word-count" id="m5WordCount">Words: 0</div>
+        <div id="m5RewriteFeedback" class="feedback"></div>
+      </div>
+
+      <button class="btn" onclick="completeModule5()">Save and return to dashboard</button>
+      <button class="btn secondary" onclick="goToDashboard()">Cancel and return</button>
+    </div>
+  </div>
+
+  <script>
+    const defaultState = {
+      completedModules: {
+        0: false,
+        1: false,
+        2: false,
+        3: false,
+        4: false,
+        5: false
+      },
+      quizChecked: {
+        0: false,
+        1: false,
+        2: false,
+        3: false,
+        4: false,
+        5: false
+      }
+    };
+
+    function loadState() {
+      const saved = localStorage.getItem("writingLabState");
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          return {
+            ...defaultState,
+            ...parsed,
+            completedModules: { ...defaultState.completedModules, ...(parsed.completedModules || {}) },
+            quizChecked: { ...defaultState.quizChecked, ...(parsed.quizChecked || {}) }
+          };
+        } catch (e) {
+          console.error("State parse error", e);
+        }
+      }
+      return { ...defaultState };
+    }
+
+    let appState = loadState();
+
+    function saveState() {
+      localStorage.setItem("writingLabState", JSON.stringify(appState));
+    }
+
+    function goToScreen(id) {
+      const screens = document.querySelectorAll(".screen");
+      screens.forEach(s => s.classList.remove("active"));
+      const target = document.getElementById(id);
+      if (target) target.classList.add("active");
+      if (id === "screen-dashboard") {
+        refreshDashboard();
+      }
+    }
+
+    function goToDashboard() {
+      goToScreen("screen-dashboard");
+    }
+
+    function goToDashboardFirstLoad() {
+      goToScreen("screen-dashboard");
+    }
+
+    function refreshDashboard() {
+      let doneCount = 0;
+      const total = 6;
+      for (let i = 0; i < total; i++) {
+        if (appState.completedModules[i]) doneCount++;
+      }
+      const percent = Math.round((doneCount / total) * 100);
+      document.getElementById("modulesDoneText").textContent = String(doneCount);
+      document.getElementById("progressFill").style.width = percent + "%";
+
+      for (let i = 0; i < total; i++) {
+        const el = document.getElementById("status" + i);
+        if (!el) continue;
+        if (appState.completedModules[i]) {
+          el.textContent = "Completed";
+          el.classList.remove("progress");
+          el.classList.add("done");
+        } else if (appState.quizChecked[i]) {
+          el.textContent = "In progress";
+          el.classList.remove("done");
+          el.classList.add("progress");
+        } else {
+          el.textContent = "Not started";
+          el.classList.remove("done");
+          el.classList.remove("progress");
+        }
+      }
+    }
+
+    function openModule(num) {
+      goToScreen("screen-module" + num);
+    }
+
+    // Module 0
+    function gradeModule0() {
+      const q1 = document.querySelector('input[name="m0q1"]:checked');
+      const q2 = document.querySelector('input[name="m0q2"]:checked');
+      const q3 = document.querySelector('input[name="m0q3"]:checked');
+      const fb = document.getElementById("m0QuizFeedback");
+
+      if (!q1 || !q2 || !q3) {
+        fb.textContent = "Please answer all three questions before checking.";
+        fb.className = "feedback bad";
+        return;
+      }
+
+      let score = 0;
+      if (q1.value === "b") score++;
+      if (q2.value === "b") score++;
+      if (q3.value === "a") score++;
+
+      if (score === 3) {
+        fb.textContent = "Nice job. You understand the basic writing jobs in this lab.";
+        fb.className = "feedback good";
+      } else {
+        fb.textContent = "Good start. Read the cards again and think about each job. You can still move on.";
+        fb.className = "feedback bad";
+      }
+      appState.quizChecked[0] = true;
+      saveState();
+      refreshDashboard();
+    }
+
+    function completeModule0() {
+      const fbQuiz = document.getElementById("m0QuizFeedback");
+      const reason = document.getElementById("m0Reason");
+      const fbReason = document.getElementById("m0ReasonFeedback");
+
+      if (!appState.quizChecked[0]) {
+        fbQuiz.textContent = "Please click the Check button on the quiz first.";
+        fbQuiz.className = "feedback bad";
+        return;
+      }
+      if (!reason.value.trim()) {
+        fbReason.textContent = "Please write at least one sentence about why you want to grow as a writer.";
+        fbReason.className = "feedback bad";
+        return;
+      }
+      fbReason.textContent = "Saved. Thank you for being honest.";
+      fbReason.className = "feedback good";
+
+      appState.completedModules[0] = true;
+      saveState();
+      setTimeout(goToDashboard, 700);
+    }
+
+    // Module 1
+    function gradeModule1() {
+      const q1 = document.querySelector('input[name="m1q1"]:checked');
+      const q2 = document.querySelector('input[name="m1q2"]:checked');
+      const fb = document.getElementById("m1QuizFeedback");
+
+      if (!q1 || !q2) {
+        fb.textContent = "Please answer both questions.";
+        fb.className = "feedback bad";
+        return;
+      }
+      let score = 0;
+      if (q1.value === "b") score++;
+      if (q2.value === "b") score++;
+
+      if (score === 2) {
+        fb.textContent = "Great. You picked the clearer sentences.";
+        fb.className = "feedback good";
+      } else {
+        fb.textContent = "You can still move on. Just remember: simple and direct is usually better.";
+        fb.className = "feedback bad";
+      }
+      appState.quizChecked[1] = true;
+      saveState();
+      refreshDashboard();
+    }
+
+    function completeModule1() {
+      const fbQuiz = document.getElementById("m1QuizFeedback");
+      const rewrite = document.getElementById("m1Rewrite");
+      const fbRewrite = document.getElementById("m1RewriteFeedback");
+
+      if (!appState.quizChecked[1]) {
+        fbQuiz.textContent = "Please click the Check button on the quiz first.";
+        fbQuiz.className = "feedback bad";
+        return;
+      }
+      if (!rewrite.value.trim()) {
+        fbRewrite.textContent = "Please write your own clear version of the sentence.";
+        fbRewrite.className = "feedback bad";
+        return;
+      }
+      fbRewrite.textContent = "Nice work. You just did a real small edit task.";
+      fbRewrite.className = "feedback good";
+
+      appState.completedModules[1] = true;
+      saveState();
+      setTimeout(goToDashboard, 700);
+    }
+
+    // Module 2
+    function gradeModule2() {
+      const q1 = document.querySelector('input[name="m2q1"]:checked');
+      const q2 = document.querySelector('input[name="m2q2"]:checked');
+      const fb = document.getElementById("m2QuizFeedback");
+
+      if (!q1 || !q2) {
+        fb.textContent = "Please answer both questions.";
+        fb.className = "feedback bad";
+        return;
+      }
+      let score = 0;
+      if (q1.value === "b") score++;
+      if (q2.value === "b") score++;
+
+      if (score === 2) {
+        fb.textContent = "Great. You chose the clear and helpful options.";
+        fb.className = "feedback good";
+      } else {
+        fb.textContent = "Note how helpful details and calm tone work better than hype.";
+        fb.className = "feedback bad";
+      }
+      appState.quizChecked[2] = true;
+      saveState();
+      refreshDashboard();
+    }
+
+    function completeModule2() {
+      const fbQuiz = document.getElementById("m2QuizFeedback");
+      const desc = document.getElementById("m2Description");
+      const fbDesc = document.getElementById("m2DescriptionFeedback");
+
+      if (!appState.quizChecked[2]) {
+        fbQuiz.textContent = "Please click the Check button on the quiz first.";
+        fbQuiz.className = "feedback bad";
+        return;
+      }
+      if (!desc.value.trim()) {
+        fbDesc.textContent = "Please write a short description in the box.";
+        fbDesc.className = "feedback bad";
+        return;
+      }
+      fbDesc.textContent = "Saved. This could be the start of a product copy sample.";
+      fbDesc.className = "feedback good";
+
+      appState.completedModules[2] = true;
+      saveState();
+      setTimeout(goToDashboard, 700);
+    }
+
+    // Module 3
+    function gradeModule3() {
+      const topic = document.getElementById("m3Topic").value;
+      const q1 = document.querySelector('input[name="m3q1"]:checked');
+      const fbTopic = document.getElementById("m3TopicFeedback");
+      const fbQuiz = document.getElementById("m3QuizFeedback");
+
+      if (!topic) {
+        fbTopic.textContent = "Please pick a topic first.";
+        fbTopic.className = "feedback bad";
+        return;
+      } else {
+        fbTopic.textContent = "";
+      }
+
+      if (!q1) {
+        fbQuiz.textContent = "Please select an answer.";
+        fbQuiz.className = "feedback bad";
+        return;
+      }
+      if (q1.value === "b") {
+        fbQuiz.textContent = "Good choice. A clear hook that speaks to a need is stronger.";
+        fbQuiz.className = "feedback good";
+      } else {
+        fbQuiz.textContent = "The second option was stronger because it names a clear problem and promise.";
+        fbQuiz.className = "feedback bad";
+      }
+
+      appState.quizChecked[3] = true;
+      saveState();
+      refreshDashboard();
+    }
+
+    function completeModule3() {
+      const outline = document.getElementById("m3Outline");
+      const fbOutline = document.getElementById("m3OutlineFeedback");
+
+      if (!appState.quizChecked[3]) {
+        const fbQuiz = document.getElementById("m3QuizFeedback");
+        fbQuiz.textContent = "Please click the Check button on the quiz first.";
+        fbQuiz.className = "feedback bad";
+        return;
+      }
+
+      if (!outline.value.trim()) {
+        fbOutline.textContent = "Please write a simple outline in the box.";
+        fbOutline.className = "feedback bad";
+        return;
+      }
+      fbOutline.textContent = "Saved. You now have a tiny blog plan.";
+      fbOutline.className = "feedback good";
+
+      appState.completedModules[3] = true;
+      saveState();
+      setTimeout(goToDashboard, 700);
+    }
+
+    // Module 4
+    function gradeModule4() {
+      const q1 = document.querySelector('input[name="m4q1"]:checked');
+      const q2 = document.querySelector('input[name="m4q2"]:checked');
+      const fb = document.getElementById("m4QuizFeedback");
+
+      if (!q1 || !q2) {
+        fb.textContent = "Please answer both questions.";
+        fb.className = "feedback bad";
+        return;
+      }
+      let score = 0;
+      if (q1.value === "b") score++;
+      if (q2.value === "b") score++;
+
+      if (score === 2) {
+        fb.textContent = "Good. These versions are safer and more exact.";
+        fb.className = "feedback good";
+      } else {
+        fb.textContent = "Notice how clear, step by step language protects the reader.";
+        fb.className = "feedback bad";
+      }
+      appState.quizChecked[4] = true;
+      saveState();
+      refreshDashboard();
+    }
+
+    function completeModule4() {
+      const steps = document.getElementById("m4Steps");
+      const fbSteps = document.getElementById("m4StepsFeedback");
+      const fbQuiz = document.getElementById("m4QuizFeedback");
+
+      if (!appState.quizChecked[4]) {
+        fbQuiz.textContent = "Please click the Check button on the quiz first.";
+        fbQuiz.className = "feedback bad";
+        return;
+      }
+      if (!steps.value.trim()) {
+        fbSteps.textContent = "Please write at least three steps.";
+        fbSteps.className = "feedback bad";
+        return;
+      }
+      fbSteps.textContent = "Saved. This is a real technical writing sample.";
+      fbSteps.className = "feedback good";
+
+      appState.completedModules[4] = true;
+      saveState();
+      setTimeout(goToDashboard, 700);
+    }
+
+    // Module 5
+    function gradeModule5() {
+      const q1 = document.querySelector('input[name="m5q1"]:checked');
+      const fb = document.getElementById("m5QuizFeedback");
+
+      if (!q1) {
+        fb.textContent = "Please choose an answer.";
+        fb.className = "feedback bad";
+        return;
+      }
+      if (q1.value === "b") {
+        fb.textContent = "Correct. The text needs grammar, spelling, and sentence fixes.";
+        fb.className = "feedback good";
+      } else {
+        fb.textContent = "Look again at the sentence. There are clear grammar and spelling issues.";
+        fb.className = "feedback bad";
+      }
+      appState.quizChecked[5] = true;
+      saveState();
+      refreshDashboard();
+    }
+
+    function completeModule5() {
+      const rewrite = document.getElementById("m5Rewrite");
+      const fbRewrite = document.getElementById("m5RewriteFeedback");
+      const fbQuiz = document.getElementById("m5QuizFeedback");
+
+      if (!appState.quizChecked[5]) {
+        fbQuiz.textContent = "Please click the Check button on the quiz first.";
+        fbQuiz.className = "feedback bad";
+        return;
+      }
+      if (!rewrite.value.trim()) {
+        fbRewrite.textContent = "Please write your cleaner version of the text.";
+        fbRewrite.className = "feedback bad";
+        return;
+      }
+      fbRewrite.textContent = "Saved. This is a small proofreading and rewrite sample.";
+      fbRewrite.className = "feedback good";
+
+      appState.completedModules[5] = true;
+      saveState();
+      setTimeout(goToDashboard, 700);
+    }
+
+    // Word count helper
+    function countWords(text) {
+      if (!text.trim()) return 0;
+      return text
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean).length;
+    }
+
+    function setupWordCount(idTextarea, idDisplay) {
+      const ta = document.getElementById(idTextarea);
+      const disp = document.getElementById(idDisplay);
+      if (!ta || !disp) return;
+      ta.addEventListener("input", () => {
+        const w = countWords(ta.value);
+        disp.textContent = "Words: " + w;
+      });
+      const w0 = countWords(ta.value);
+      disp.textContent = "Words: " + w0;
+    }
+
+    window.addEventListener("load", () => {
+      // Setup word counters
+      setupWordCount("m1Rewrite", "m1WordCount");
+      setupWordCount("m2Description", "m2WordCount");
+      setupWordCount("m3Outline", "m3WordCount");
+      setupWordCount("m4Steps", "m4WordCount");
+      setupWordCount("m5Rewrite", "m5WordCount");
+
+      // Start at landing
+      goToScreen("screen-landing");
+    });
+
+    function goToDashboard() {
+      goToScreen("screen-dashboard");
+    }
+  </script>
+</body>
+</html>
